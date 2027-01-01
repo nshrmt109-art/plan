@@ -184,13 +184,27 @@ input:disabled,textarea:disabled{opacity:.7}
 .kcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(19,48,45,.05)}
 .kcard-t{display:flex;gap:10px;align-items:flex-start}
 .kcard-t .row-title{flex:1;min-width:0}
-.kcard.dragging{opacity:.4}
+.kcard.dragging{opacity:.3;border-style:dashed;box-shadow:none}
 .kcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.kcard.dragging{opacity:.35}
-.ghost{position:fixed;z-index:90;pointer-events:none;opacity:.95;transform:rotate(1.5deg);box-shadow:0 12px 30px rgba(0,0,0,.3);margin:0}
+.ghost{position:fixed;z-index:90;pointer-events:none;opacity:.97;transform:rotate(2.5deg) scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.32);margin:0;border-color:var(--accent)!important;border-width:2px!important}
+.gbadge{position:absolute;left:10px;top:-14px;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gbadge.st-0{background:var(--st0-bg);color:var(--st0-fg)}.gbadge.st-1{background:var(--st1-bg);color:var(--st1-fg)}.gbadge.st-2{background:var(--st2-bg);color:var(--st2-fg)}.gbadge.st-3{background:var(--st3-bg);color:var(--st3-fg)}
+.kdrop{display:none;place-items:center;min-height:44px;border-radius:10px;border:2px dashed var(--line);color:var(--ink2);font-size:13px;font-weight:700;text-align:center}
+.dnd .kcol{background:var(--surface2);outline:2px dashed var(--line);outline-offset:-2px;transition:background .12s}
+.dnd .kcol .kdrop{display:grid}
+.dnd .kcol.dz-over{outline:3px solid var(--accent);background:var(--accent-soft)}
+.dnd .kcol.dz-over .kdrop{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.dnd .kcol[data-si="0"].dz-over{background:var(--st0-bg)}.dnd .kcol[data-si="1"].dz-over{background:var(--st1-bg)}.dnd .kcol[data-si="2"].dz-over{background:var(--st2-bg)}.dnd .kcol[data-si="3"].dz-over{background:var(--st3-bg)}
+.kcard.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--accent);background:var(--accent-soft)}100%{box-shadow:0 1px 2px rgba(19,48,45,.05)}}
+.snackbtn{margin-left:14px;border:0;background:none;color:inherit;font-weight:700;font-size:14px;text-decoration:underline;padding:4px 2px;cursor:pointer}
 .dz-over{outline:3px dashed var(--accent);outline-offset:-3px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
-.dz{display:grid;place-items:center;min-height:68px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid transparent}
+.dock .dz-over{outline:0;transform:scale(1.07);border-color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:block;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.dz{display:grid;place-items:center;align-content:center;gap:2px;min-height:78px;border-radius:14px;font-weight:700;border:3px solid transparent;transition:transform .12s}
+.dz b{font-size:16px}.dz small{font-size:11px;font-weight:500;opacity:.85}.dz.cur{opacity:.5}
+.dock-h{grid-column:1/-1;text-align:center;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.dock-z{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .kdel{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;font-size:12px;font-weight:700;padding:0;white-space:nowrap}
 .kdel.ask{width:auto;padding:0 10px;background:var(--danger-bg);color:var(--danger)}
 .kadd{min-height:44px;border:1px dashed var(--accent-line);border-radius:12px;background:none;color:var(--accent-text);font-weight:700;font-size:14px}
@@ -344,13 +358,13 @@ var ICON={
   meeting:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   plan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>'
 };
-var LABEL={home:'ホーム',kanban:'カンバン',actions:'アクション',meeting:'会議',plan:'計画'};
+var LABEL={home:'ホーム',kanban:'ボード',actions:'アクション',meeting:'会議',plan:'計画'};
 var TRASH='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ====== state ====== */
-var S={view:'home',plan:'goals',month:null,ownerFilter:'',scope:'month',q:'',kcol:'未着手',showDone:false,ready:false,writable:true,wk:{},pend:false,loaded:{}};
-var D={actions:[],goals:[],q2:[],months:{},cfg:{}};
+var S={view:'home',plan:'goals',pp:'中村',month:null,ownerFilter:'',scope:'month',q:'',kcol:'未着手',showDone:false,ready:false,writable:true,wk:{},pend:false,loaded:{}};
+var D={actions:[],goals:[],q2:[],months:{},cfg:{},personal:{}};
 var db=null;
 var M=null; // modal state
 
@@ -398,6 +412,7 @@ function getMonth(ym){
 function sumObj(o){return BUD.reduce(function(t,b){return t+num((o||{})[b[0]]);},0);}
 function totals(ym){var m=D.months[ym]||{};return {bud:sumObj(m.bud),act:sumObj(m.act)};}
 function typing(){var a=document.activeElement;return !!(a&&$('#view').contains(a)&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='checkbox')));}
+function snack(text,label,fn){var e=$('#toast');e.textContent='';var sp=document.createElement('span');sp.textContent=text;e.appendChild(sp);if(fn){var b=document.createElement('button');b.className='snackbtn';b.textContent=label;b.onclick=function(){e.hidden=true;fn();};e.appendChild(b);}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true;},6500);}
 function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true;},2600);}
 function setChip(s){
   var c=$('#savechip');if(!c)return;
@@ -433,6 +448,8 @@ function queue(path,get,now){
 }
 function flushAll(){Object.keys(timers).forEach(function(p){clearTimeout(timers[p]);go[p]();});}
 function patchMonth(ym,fn,now){var m=getMonth(ym);fn(m);D.months[ym]=m;queue('months/'+ym,function(){return D.months[ym];},now);}
+function getP(n){var d=D.personal[n]?clone(D.personal[n]):{};d.purpose=d.purpose||'';d.habits=d.habits||'';d.y3=d.y3||'';d.y1=d.y1||'';d.m6=d.m6||'';d.first=d.first||'';d.goals=d.goals||[];return d;}
+function patchPersonal(n,fn,now){var d=getP(n);fn(d);D.personal[n]=d;queue('personal/'+n,function(){return D.personal[n];},now);}
 function patchCfg(fn,now){var c=clone(D.cfg||{});fn(c);D.cfg=c;queue('cfg/main',function(){return D.cfg;},now);}
 
 /* ====== views ====== */
@@ -490,7 +507,7 @@ function viewHome(){
 
 function kcard(a){
   var done=isDone(a),nx=NEXT[a.status];
-  return '<article class="kcard" data-act="edit" data-kind="action" data-id="'+esc(a.id)+'"><div class="kcard-t">'+
+  return '<article class="kcard'+(S.flash===a.id?' flash':'')+'" data-act="edit" data-kind="action" data-id="'+esc(a.id)+'"><div class="kcard-t">'+
     '<button class="chk'+(done?' on':'')+'" data-act="toggle" data-id="'+esc(a.id)+'" aria-label="'+(done?'未完了に戻す':'完了にする')+'">'+CHECK+'</button>'+
     '<div class="row-title" style="'+(done?'text-decoration:line-through;color:var(--ink2)':'')+'">'+esc(a.title)+'</div><button class="kdel" data-act="del" data-id="'+esc(a.id)+'" data-edit aria-label="削除">'+TRASH+'</button></div>'+
     '<div class="row-meta">'+ownerChip(a.owner)+duePill(a)+(a.cat?'<span class="tag">'+esc(a.cat)+'</span>':'')+'</div>'+
@@ -499,11 +516,11 @@ function kcard(a){
 }
 function viewKanban(){
   var list=monthActions().filter(ownerOK).sort(byDue);
-  var h='<div class="sec-h"><h2>'+mLabel(S.month)+'のカンバン</h2><span class="hint">カードを押すと編集、長押し（PCはそのまま）して列へドラッグすると移動できます</span></div>'+ownerBar();
+  var h='<div class="sec-h"><h2>'+mLabel(S.month)+'のボード</h2><span class="hint">カードを押すと編集。PCはドラッグ、スマホは長押しして、移したい場所へ動かします</span></div>'+ownerBar();
   h+='<div class="ktabs" role="group" aria-label="ステータス">'+STATUSES.map(function(s){var n=list.filter(function(a){return (a.status||'未着手')===s;}).length;return '<button data-act="ktab" data-v="'+s+'" data-drop="'+s+'" aria-pressed="'+(S.kcol===s)+'"><span>'+s+'</span><b class="num">'+n+'</b></button>';}).join('')+'</div>';
   h+='<div class="kcols">'+STATUSES.map(function(s,i){
     var cards=list.filter(function(a){return (a.status||'未着手')===s;});
-    return '<section class="kcol'+(S.kcol===s?' active':'')+'" data-col="'+s+'" data-drop="'+s+'"><div class="kcol-h"><span class="st st-'+i+'">'+s+'</span><span class="cnt num">'+cards.length+'件</span></div>'+
+    return '<section class="kcol'+(S.kcol===s?' active':'')+'" data-col="'+s+'" data-si="'+i+'" data-drop="'+s+'"><div class="kdrop">ここに置くと「'+s+'」</div><div class="kcol-h"><span class="st st-'+i+'">'+s+'</span><span class="cnt num">'+cards.length+'件</span></div>'+
       (cards.length?cards.map(kcard).join(''):'<div class="empty" style="padding:18px">なし</div>')+'<button class="kadd" data-act="add" data-kind="action" data-status="'+s+'" data-edit>＋ '+s+'に追加</button></section>';
   }).join('')+'</div>';
   return h;
@@ -554,9 +571,34 @@ function goalCard(g){
 function q2Card(q){
   return '<div class="row" data-act="edit" data-kind="q2" data-id="'+esc(q.id)+'"><div class="row-main"><div class="row-title">'+esc(q.title)+'</div><div class="row-meta">'+ownerChip(q.owner)+(q.when?'<span class="due">'+esc(q.when)+'</span>':'')+(q.ref?'<span class="tag">'+esc(q.ref)+'</span>':'')+'</div>'+(q.memo?'<p class="sub">'+esc(q.memo)+'</p>':'')+'</div>'+stPill(q.status)+'</div>';
 }
+function viewPersonal(dis){
+  var n=S.pp,p=getP(n),h='';
+  h+='<div class="chips" role="group" aria-label="スタッフ">'+['中村','辛島','松本'].map(function(o){return '<button class="chip'+(S.pp===o?' on':'')+'" data-act="person" data-v="'+o+'" aria-pressed="'+(S.pp===o)+'">'+o+'</button>';}).join('')+'</div>';
+  if(S.plan==='pgoals'){
+    h+='<section class="card" style="display:grid;gap:12px"><h2>'+n+'さんの目的</h2><p class="hint">何のために、どうなりたいのか。自分の言葉で書きます。</p><div class="mission"><small>チームのミッション</small><b>笑顔とありがとうで共に花をさかせる存在であります。</b></div><label class="f"><span>私の目的（なぜ、何のためにやるのか）</span><textarea data-b="p.purpose" rows="4"'+dis+'>'+esc(p.purpose)+'</textarea></label><label class="f"><span>日々の行動（毎日・毎週、これをやる）</span><textarea data-b="p.habits" rows="3"'+dis+'>'+esc(p.habits)+'</textarea></label></section>';
+    h+='<section class="grp"><div class="sec-h"><h2>'+n+'さんの目標</h2><button class="btn sm" data-act="pgadd" data-edit>＋ 目標を追加</button></div><p class="hint">目的を実現するための、具体的な到達点（期日・数値つき）</p>';
+    if(!p.goals.length) h+='<div class="empty">まだ目標がありません。「目標を追加」から入力できます。</div>';
+    p.goals.forEach(function(g,i){
+      h+='<div class="card" style="display:grid;gap:10px"><div class="sec-h"><b>目標'+(i+1)+'</b><button class="btn sm ghost danger" data-act="pgdel" data-i="'+i+'" data-edit>削除</button></div>'+
+      '<label class="f"><span>目標</span><input type="text" data-b="p.g.'+i+'.title" value="'+esc(g.title||'')+'"'+dis+'></label>'+
+      '<div class="two"><label class="f"><span>期日</span><input type="date" data-b="p.g.'+i+'.due" value="'+esc(g.due||'')+'"'+dis+'></label><label class="f"><span>達成の基準（数値で）</span><input type="text" data-b="p.g.'+i+'.basis" value="'+esc(g.basis||'')+'"'+dis+'></label></div>'+
+      '<div class="f"><span>ステータス</span><div class="chips">'+STATUSES.map(function(st){var on=(g.status||'未着手')===st;return '<button class="chip'+(on?' on':'')+'" data-act="pgst" data-i="'+i+'" data-v="'+st+'" aria-pressed="'+on+'"'+dis+'>'+st+'</button>';}).join('')+'</div></div></div>';
+    });
+    h+='</section>';
+  } else {
+    h+='<section class="card" style="display:grid;gap:12px"><h2>'+n+'さんの長期計画</h2><p class="hint">先の理想から逆算して、いま始めることを決めます。</p>'+
+      '<label class="f"><span>3年後の理想</span><textarea data-b="p.y3" rows="3"'+dis+'>'+esc(p.y3)+'</textarea></label>'+
+      '<label class="f"><span>1年後の理想</span><textarea data-b="p.y1" rows="3"'+dis+'>'+esc(p.y1)+'</textarea></label>'+
+      '<label class="f"><span>半年後の目標</span><textarea data-b="p.m6" rows="3"'+dis+'>'+esc(p.m6)+'</textarea></label>'+
+      '<label class="f"><span>いま、最初に始めること</span><textarea data-b="p.first" rows="3"'+dis+'>'+esc(p.first)+'</textarea></label></section>';
+  }
+  return h;
+}
 function viewPlan(){
   var dis=S.writable?'':' disabled';
-  var h='<div class="seg" role="group" aria-label="計画の種類"><button data-act="plantab" data-v="goals" aria-pressed="'+(S.plan==='goals')+'">目的・目標</button><button data-act="plantab" data-v="long" aria-pressed="'+(S.plan==='long')+'">長期計画（2027年）</button></div>';
+  var PT=[['goals','全体の目的・目標'],['long','全体の長期計画'],['pgoals','個人の目的・目標'],['plong','個人の長期計画']];
+  var h='<div class="chips scrollx" role="group" aria-label="計画の種類">'+PT.map(function(t){return '<button class="chip'+(S.plan===t[0]?' on':'')+'" data-act="plantab" data-v="'+t[0]+'" aria-pressed="'+(S.plan===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>';
+  if(S.plan==='pgoals'||S.plan==='plong') return h+viewPersonal(dis);
   var c=D.cfg||{};
   if(S.plan==='goals'){
     var b=num(c.budget),a=num(c.actual);
@@ -734,6 +776,10 @@ document.addEventListener('click',function(e){
   if(act==='ktab'){S.kcol=v;return render();}
   if(act==='showdone'){S.showDone=!S.showDone;return render();}
   if(act==='plantab'){S.plan=v;return render();}
+  if(act==='person'){S.pp=v;return render();}
+  if(act==='pgadd'){patchPersonal(S.pp,function(d){d.goals.push({title:'',due:'',basis:'',status:'未着手'});},true);return render();}
+  if(act==='pgdel'){var di=+el.dataset.i;if(el.classList.contains('ask')){patchPersonal(S.pp,function(d){d.goals.splice(di,1);},true);return render();}el.classList.add('ask');el.textContent='本当に削除する';return;}
+  if(act==='pgst'){var gi=+el.dataset.i;patchPersonal(S.pp,function(d){d.goals[gi].status=v;},true);return render();}
   if(act==='member'){var i=+el.dataset.i;patchMonth(S.month,function(m){var arr=m.weeks[i].members,k=arr.indexOf(v);if(k>=0)arr.splice(k,1);else arr.push(v);},true);return render();}
   if(act==='close') return closeModal();
   if(act==='msave') return saveModal();
@@ -758,6 +804,8 @@ document.addEventListener('input',function(e){
   if(p[0]==='cfg'){
     var isNum=(p[1]==='budget'||p[1]==='actual');
     patchCfg(function(c){c[p[1]]=isNum?num(val):val;},false);
+  } else if(p[0]==='p'){
+    patchPersonal(S.pp,function(d){if(p[1]==='g'){d.goals[+p[2]][p[3]]=val;}else d[p[1]]=val;},false);
   } else if(p[0]==='m'){
     patchMonth(S.month,function(m){if(p[1]==='wrap')m.wrap=val;else m.weeks[+p[2]][p[3]]=val;},false);
   }
@@ -790,15 +838,18 @@ function ddTarget(x,y){var el=document.elementFromPoint(x,y);return el&&el.close
 function startDrag(x,y){
   if(!DR||DR.on)return;DR.on=true;
   var r=DR.el.getBoundingClientRect(),g=DR.el.cloneNode(true);
+  var from=(findAction(DR.id)||{}).status||'未着手';DR.from=from;
   g.classList.add('ghost');g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
-  DR.ox=x-r.left;DR.oy=y-r.top;document.body.appendChild(g);DR.g=g;DR.el.classList.add('dragging');
-  if(window.innerWidth<880){var d=document.createElement('div');d.className='dock';d.innerHTML=STATUSES.map(function(s,i){return '<div class="dz st-'+i+'" data-drop="'+s+'">'+s+'</div>';}).join('');document.body.appendChild(d);DR.dock=d;}
+  DR.ox=x-r.left;DR.oy=y-r.top;document.body.appendChild(g);DR.g=g;DR.el.classList.add('dragging');document.body.classList.add('dnd');
+  var bd=document.createElement('div');bd.className='gbadge';bd.textContent='移動先を選んでください';g.appendChild(bd);DR.bd=bd;
+  if(window.innerWidth<880){var d=document.createElement('div');d.className='dock';d.innerHTML='<div class="dock-h">移したい場所へ指をすべらせて、離す</div><div class="dock-z">'+STATUSES.map(function(s,i){return '<div class="dz st-'+i+(s===from?' cur':'')+'" data-drop="'+s+'"><b>'+s+'</b><small>'+(s===from?'いまここ':'ここに置く')+'</small></div>';}).join('')+'</div>';document.body.appendChild(d);DR.dock=d;}
   if(navigator.vibrate)try{navigator.vibrate(15);}catch(e){}
 }
 function endDrag(drop){
   if(!DR)return;clearTimeout(DR.t);
   if(DR.on){
-    var t=drop&&DR.last;if(t){var a=findAction(DR.id);if(a&&(a.status||'未着手')!==t)setStatus(DR.id,t);}
+    var t=drop&&DR.last;if(t){var a=findAction(DR.id);if(a&&(a.status||'未着手')!==t){var old=a.status||'未着手',nid=DR.id,ttl=a.title;setStatus(nid,t);S.flash=nid;setTimeout(function(){S.flash=null;},1800);snack('「'+ttl+'」を「'+t+'」に移しました','元に戻す',function(){setStatus(nid,old);});}}
+    document.body.classList.remove('dnd');
     if(DR.g)DR.g.remove();if(DR.dock)DR.dock.remove();DR.el.classList.remove('dragging');
     $$('.dz-over').forEach(function(x){x.classList.remove('dz-over');});
     suppress=Date.now()+350;
@@ -817,6 +868,7 @@ document.addEventListener('pointermove',function(e){
   if(!DR.on)return;
   DR.g.style.left=(e.clientX-DR.ox)+'px';DR.g.style.top=(e.clientY-DR.oy)+'px';
   var t=ddTarget(e.clientX,e.clientY);DR.last=t?t.dataset.drop:null;
+  if(DR.bd){var si=DR.last?STATUSES.indexOf(DR.last):-1;DR.bd.className='gbadge'+(si>=0?' st-'+si:'');DR.bd.textContent=!DR.last?'移動先を選んでください':(DR.last===DR.from?'いまの場所です':'→ 「'+DR.last+'」に移動');}
   $$('.dz-over').forEach(function(x){if(x!==t)x.classList.remove('dz-over');});if(t)t.classList.add('dz-over');
   if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>window.innerHeight-170&&!DR.dock)window.scrollBy(0,14);
 });
@@ -828,13 +880,14 @@ document.addEventListener('click',function(e){if(Date.now()<suppress){e.stopProp
 
 /* ====== boot ====== */
 function useCap(n){try{return (window.claude&&window.claude.use)?window.claude.use(n).catch(function(){return null;}):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
-function loaded(n){S.loaded[n]=1;if(S.loaded.actions&&S.loaded.goals&&S.loaded.q2&&S.loaded.months&&S.loaded.cfg&&!S.ready){S.ready=true;if(S.writable)setChip('saved');}schedule();}
+function loaded(n){S.loaded[n]=1;if(S.loaded.actions&&S.loaded.goals&&S.loaded.q2&&S.loaded.months&&S.loaded.cfg&&S.loaded.personal&&!S.ready){S.ready=true;if(S.writable)setChip('saved');}schedule();}
 function connect(){
   var fail=function(n){return function(err){console.warn(n,err);loaded(n);setChip('error');};};
   db.collection('actions').onSnapshot(function(s){D.actions=s.docs.map(function(d){var o=clone(d.data());o.id=d.id;return o;});loaded('actions');},fail('actions'));
   db.collection('goals').onSnapshot(function(s){D.goals=s.docs.map(function(d){var o=clone(d.data());o.id=d.id;return o;});loaded('goals');},fail('goals'));
   db.collection('q2').onSnapshot(function(s){D.q2=s.docs.map(function(d){var o=clone(d.data());o.id=d.id;return o;});loaded('q2');},fail('q2'));
   db.collection('months').onSnapshot(function(s){s.docs.forEach(function(d){if(!dirty['months/'+d.id])D.months[d.id]=clone(d.data());});loaded('months');},fail('months'));
+  db.collection('personal').onSnapshot(function(s){s.docs.forEach(function(d){if(!dirty['personal/'+d.id])D.personal[d.id]=clone(d.data());});loaded('personal');},fail('personal'));
   db.doc('cfg/main').onSnapshot(function(s){if(!dirty['cfg/main'])D.cfg=s.exists?clone(s.data()):{};loaded('cfg');},fail('cfg'));
 }
 (function init(){
